@@ -6,6 +6,11 @@
 public abstract class Spaceship {
 
     // attributes:
+    private String id;
+    private int x;
+    private int y;
+    private SpaceshipType type;
+
 
     // The unique identifier of the spaceship
     // The current coordinates of the spaceship
@@ -20,6 +25,7 @@ public abstract class Spaceship {
      *
      */
     // constructor goes here...
+    public Spaceship(String id, int x, int y, SpaceshipType type){}
 
     /**
      * Abstract method to define the movement behavior of the spaceship.
@@ -27,6 +33,7 @@ public abstract class Spaceship {
      * @param ...
      */
     // move ....
+    public abstract void move(GalacticMap galacticMap);
 
     /**
      * Abstract method to define the interaction behavior of the spaceship with another spaceship.
@@ -34,6 +41,7 @@ public abstract class Spaceship {
      * @param ....
      */
     // interact ...
+    public abstract void interact(GalacticMap galacticMap, Spaceship other);
 
 
     // Getters and setters
@@ -44,6 +52,10 @@ public abstract class Spaceship {
      * ....
      */
     // getID
+    protected String getID(){
+        return id;
+
+    }
 
     /**
      * Retrieves the current x-coordinate of the spaceship.
@@ -51,6 +63,10 @@ public abstract class Spaceship {
      * ....
      */
     // getX
+    protected int getX(){
+        return x;
+
+    }
 
     /**
      * Retrieves the current y-coordinate of the spaceship.
@@ -58,6 +74,10 @@ public abstract class Spaceship {
      * .....
      */
     // getY
+    protected int getY(){
+        return x;
+
+    }
 
     /**
      * Retrieves the type of the spaceship.
@@ -65,6 +85,9 @@ public abstract class Spaceship {
      * .....
      */
     // getType
+    protected SpaceshipType getType(){
+        return type;
+    }
 
     /**
      * Sets the x-coordinate of the spaceship to the specified value.
@@ -72,6 +95,9 @@ public abstract class Spaceship {
      * @param ....
      */
     // setX
+    public void setX(int newX){
+
+    }
 
     /**
      * Sets the y-coordinate of the spaceship to the specified value.
@@ -79,6 +105,9 @@ public abstract class Spaceship {
      * @param .....
      */
     // setY
+    public void setY(int newY){
+        
+    }
 
 
     /**
