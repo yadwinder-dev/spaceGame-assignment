@@ -79,6 +79,7 @@ public class GalacticMap {
      */
     @Override
     public String toString() {
+        return null;
 
     }
 
@@ -108,6 +109,7 @@ public class GalacticMap {
      *
      */
     private boolean isValidMove(int newX, int newY) {
+        return false;
         // Check if the new position is within the grid boundaries
 
     }
@@ -119,6 +121,7 @@ public class GalacticMap {
      *
      */
     private boolean isCollision(int newX, int newY) {
+        return false;
         // Check if the new position is occupied by another spaceship
 
     }
@@ -141,6 +144,7 @@ public class GalacticMap {
      *
      */
     public boolean allCargoesReachedDestination() {
+        return false;
         //...
         // Check if all cargoes have reached their destination
         //...
@@ -154,6 +158,7 @@ public class GalacticMap {
      *
      */
     public boolean allExplorersAndCargoesRemoved() {
+        return false;
 
     }
 
@@ -164,6 +169,7 @@ public class GalacticMap {
      *
      */
     public boolean allFightersReported() {
+        return false;
         // Check if explorers have interacted/reported all fighters
 
     }

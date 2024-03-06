@@ -1,6 +1,8 @@
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Scanner;
 
 /**
@@ -27,8 +29,51 @@ public class FileReader {
         // Your code goes here ....
         int size = 1;
         GalacticMap map = new GalacticMap(size);
+        HashMap<String, String> data = new HashMap<>();
         try{
-            Scanner map_reader = new Scanner(new File(fileName));
+            Scanner file_reader = new Scanner(new File(fileName));
+            while(file_reader.hasNextLine()){
+                String line = file_reader.nextLine();
+                String[] line_partition = line.split(" ", 3);
+                String[] length_check = line.split(" ");
+                if(line_partition.length >= 2){
+                    if(length_check.length < 5){
+                        throw new IllegalArgumentException("Invalid data format: Missing spaceship attributes.");
+                    }
+                    String key = line_partition[1];
+                    String value = line_partition[2];
+                    data.put(key, value);
+                    for(String loop : data.values()){
+                        String[] value_partition = loop.split(" "); 
+                        for(int i = 0; i < value_partition.length; i ++){
+                            String element = value_partition[i];
+                            try{
+                                int check = Integer.valueOf(element);
+                            }
+                            catch(NumberFormatException e){
+                                System.out.println("Invalid data format: Unable to parse numeric value.");
+                            }
+                        }
+                    }
+                }
+                else{
+                    String key = "size";
+                    String value = line_partition[0];
+                    data.put(key, value);
+                }
+            }
+            if(!data.containsKey("size")){
+                throw new NumberFormatException("Invalid data format: Missing map size.");
+            }
+            else{
+                try{
+                    int check = Integer.valueOf(data.get("size"));
+                }
+                catch(NumberFormatException e){
+                    throw new NumberFormatException("Invalid data format: Missing map size.");
+                }
+            }
+
         }
         catch (IOException e){
             throw new UncheckedIOException(new IOException("File not found: " + fileName));
