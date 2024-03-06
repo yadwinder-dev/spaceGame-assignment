@@ -1,3 +1,7 @@
+import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.Scanner;
 
 /**
  * The FileReader class provides static methods for reading data from a file and constructing a GalacticMap object.
@@ -21,7 +25,18 @@ public class FileReader {
 
     public static GalacticMap readFromFile(String fileName) {
         // Your code goes here ....
-
+        int size = 1;
+        GalacticMap map = new GalacticMap(size);
+        try{
+            Scanner map_reader = new Scanner(new File(fileName));
+        }
+        catch (IOException e){
+            throw new UncheckedIOException(new IOException("File not found: " + fileName));
+        }
+        if(true){
+            throw new IllegalArgumentException("Invalid data format: Missing spaceship attributes.");
+        }
+        return null;
         // hint: you need to call placeSpaceship method....
     }
 }
