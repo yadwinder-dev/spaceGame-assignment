@@ -26,7 +26,7 @@ public class FileReader {
 
     public static GalacticMap readFromFile(String fileName) {
         // Your code goes here ....
-        GalacticMap map;
+        GalacticMap map = new GalacticMap(0);
         HashMap<String, String> data = new HashMap<>();
         try{
             Scanner file_reader = new Scanner(new File(fileName));
@@ -96,7 +96,7 @@ public class FileReader {
                         try{
                             int size = Integer.valueOf(data.get("size"));
                             map = new GalacticMap(size);
-                            return map;
+                            
                         }
                         catch(NumberFormatException e){
                             throw new NumberFormatException("Invalid data format: Missing map size.");
@@ -108,9 +108,8 @@ public class FileReader {
         catch (IOException e){
             throw new UncheckedIOException(new IOException("File not found: " + fileName));
         }
-        if(true){
-            throw new IllegalArgumentException("Invalid data format: Missing spaceship attributes.");
-        }
+        
+        return map;
         // hint: you need to call placeSpaceship method....
     }
 }

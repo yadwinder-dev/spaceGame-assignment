@@ -79,8 +79,15 @@ public class GalacticMap {
      */
     @Override
     public String toString() {
+        for (Spaceship[] row : grid){
+            String grid_row = "";
+            for (Spaceship element : row){
+                if (element != null) {
+                    grid_row += "[ "
+                }
+            }
+        }
         return null;
-
     }
 
     /**
