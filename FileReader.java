@@ -2,7 +2,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Scanner;
 
 /**
@@ -27,53 +26,84 @@ public class FileReader {
 
     public static GalacticMap readFromFile(String fileName) {
         // Your code goes here ....
-        int size = 1;
-        GalacticMap map = new GalacticMap(size);
+        GalacticMap map;
         HashMap<String, String> data = new HashMap<>();
         try{
             Scanner file_reader = new Scanner(new File(fileName));
             while(file_reader.hasNextLine()){
                 String line = file_reader.nextLine();
-                String[] line_partition = line.split(" ", 3);
-                String[] length_check = line.split(" ");
-                if(line_partition.length >= 2){
-                    if(length_check.length < 5){
-                        throw new IllegalArgumentException("Invalid data format: Missing spaceship attributes.");
-                    }
-                    String key = line_partition[1];
-                    String value = line_partition[2];
-                    data.put(key, value);
-                    for(String loop : data.values()){
-                        String[] value_partition = loop.split(" "); 
+                if (line == "") {
+                    continue;
+                }
+                else{
+                    String[] line_partition = line.split(" ", 3);
+                    String[] length_check = line.split(" ");
+                    if(line_partition.length >= 2){
+                        if(length_check.length < 5){
+                            throw new IllegalArgumentException("Invalid data format: Missing spaceship attributes.");
+                        }
+                        String key = line_partition[1];
+                        String value = line_partition[2];
+                        String type = line_partition[0];
+                        if(key.length() != 5){
+                            throw new IllegalArgumentException("Invalid ID length: " + key);
+                        }
+                        if(type != "FIGHTER" && type != "EXPLORER" && type != "CARGOSHIP"){
+                            throw new IllegalArgumentException("Invalid spaceship type: " + type);
+                        }
+                        if(key.startsWith("c") && line_partition.length < 8){
+                            throw new IllegalArgumentException("Invalid data format: Missing map size.");
+                        }
+                        if(data.containsKey(key)){
+                            throw new IllegalArgumentException("Non-unique ID: " + key);
+                        }
+                        data.put(key, value);
+                        String[] value_partition = value.split(" ");
+
+                        int X = Integer.valueOf(value_partition[0]);
+                        int Y = Integer.valueOf(value_partition[1]);
+                        if (X < 0 || Y < 0 || X >= Integer.valueOf(data.get("size")) || Y >= Integer.valueOf(data.get("size"))) {
+                            throw new ArrayIndexOutOfBoundsException("Wrong input file! position is out of map!");
+                        }
+                        for(String loop : data.values()){
+                            String[] XY_check = loop.split(" ");
+                            int X_check = Integer.valueOf(XY_check[0]);
+                            int Y_check = Integer.valueOf(XY_check[1]);
+                            if (X == X_check && Y == Y_check) {
+                                throw new IllegalArgumentException("Wrong input file! the position is filled with another item!");
+                            }
+                        }
+                            
                         for(int i = 0; i < value_partition.length; i ++){
                             String element = value_partition[i];
                             try{
                                 int check = Integer.valueOf(element);
                             }
-                            catch(NumberFormatException e){
-                                System.out.println("Invalid data format: Unable to parse numeric value.");
+                            catch(NumberFormatException e){                                
+                                throw new NumberFormatException("Invalid data format: Unable to parse numeric value.");
                             }
                         }
                     }
-                }
-                else{
-                    String key = "size";
-                    String value = line_partition[0];
-                    data.put(key, value);
+                    else{
+                        String key = "size";
+                        String value = line_partition[0];
+                        data.put(key, value);
+                    }
+                    if(!data.containsKey("size")){
+                        throw new NumberFormatException("Invalid data format: Missing map size.");
+                    }
+                    else{
+                        try{
+                            int size = Integer.valueOf(data.get("size"));
+                            map = new GalacticMap(size);
+                            return map;
+                        }
+                        catch(NumberFormatException e){
+                            throw new NumberFormatException("Invalid data format: Missing map size.");
+                        }
+                    }
                 }
             }
-            if(!data.containsKey("size")){
-                throw new NumberFormatException("Invalid data format: Missing map size.");
-            }
-            else{
-                try{
-                    int check = Integer.valueOf(data.get("size"));
-                }
-                catch(NumberFormatException e){
-                    throw new NumberFormatException("Invalid data format: Missing map size.");
-                }
-            }
-
         }
         catch (IOException e){
             throw new UncheckedIOException(new IOException("File not found: " + fileName));
@@ -81,7 +111,6 @@ public class FileReader {
         if(true){
             throw new IllegalArgumentException("Invalid data format: Missing spaceship attributes.");
         }
-        return null;
         // hint: you need to call placeSpaceship method....
     }
 }
