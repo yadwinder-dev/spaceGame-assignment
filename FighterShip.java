@@ -16,6 +16,8 @@ public class FighterShip extends Spaceship {
      * @param damage The damage inflicted by the fighter ship during combat.
      */
     public FighterShip(String id, int x, int y, int damage) {
+        super(id, x, y, SpaceshipType.EXPLORER);
+        this.damage = damage;
         // Initialize FighterShip attributes
     }
 

@@ -108,6 +108,7 @@ public class GalacticMap {
      */
     public void moveSpaceshipTo(Spaceship spaceship, int newX, int newY) {
         // ....
+
     }
     /**
      * Checks if the specified coordinates represent a valid move within the GalacticMap grid.
@@ -116,7 +117,17 @@ public class GalacticMap {
      *
      */
     private boolean isValidMove(int newX, int newY) {
-        return false;
+        int size = 0;
+        for(Spaceship[] row : grid){
+            size ++;
+        }
+
+        if(newX >= 0 && newX < size && newY >= 0 && newY < size){
+            return true;
+        }
+        else{
+            return false;
+        }
         // Check if the new position is within the grid boundaries
 
     }
@@ -128,6 +139,11 @@ public class GalacticMap {
      *
      */
     private boolean isCollision(int newX, int newY) {
+        for(Spaceship[] row : grid){
+            for(Spaceship element : row){
+                if(element != null){}
+            }
+        }
         return false;
         // Check if the new position is occupied by another spaceship
 
