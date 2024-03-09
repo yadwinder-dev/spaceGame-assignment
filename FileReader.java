@@ -65,6 +65,9 @@ public class FileReader {
                         if (X < 0 || Y < 0 || X >= Integer.valueOf(data.get("size")) || Y >= Integer.valueOf(data.get("size"))) {
                             throw new ArrayIndexOutOfBoundsException("Wrong input file! position is out of map!");
                         }
+                        else{
+                            GalacticMap.placeSpaceship()
+                        }
                         for(String loop : data.values()){
                             String[] XY_check = loop.split(" ");
                             int X_check = Integer.valueOf(XY_check[0]);

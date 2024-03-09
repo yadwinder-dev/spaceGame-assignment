@@ -157,7 +157,20 @@ public class GalacticMap {
      */
     public void placeSpaceship(Spaceship spaceship) {
         // Place the spaceship in its position
+        int x = spaceship.getX();
+        int y = spaceship.getY();
 
+        int size = 0;
+        for(Spaceship[] row : grid){
+            size ++;
+        }
+        
+        if (x >= 0 && x < size && y >= 0 && y < size && grid[x][y] == null) {
+            grid[x][y] = spaceship;
+        }
+        else {
+            throw new IllegalArgumentException("Invalid position to add spaceship");
+        }
     }
 
     /**
