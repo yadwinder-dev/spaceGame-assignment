@@ -25,7 +25,7 @@ public class CargoShip extends Spaceship {
      * @param targetY       The y-coordinate of the cargo ship's destination.
      */
     public CargoShip(String id, int x, int y, double cargoCapacity, double currentCargo, int targetX, int targetY) {
-        super(id, x, y, SpaceshipType.EXPLORER);
+        super(id, x, y, SpaceshipType.CARGOSHIP);
         this.cargoCapacity = cargoCapacity;
         this.currentCargo = currentCargo;
         this.targetX = targetX;
