@@ -125,9 +125,14 @@ public class GalacticMap {
         // ....
         if (!isCollision(newX, newY) && isValidMove(newX, newY)){
             grid[newX][newY] = spaceship;
-            grid[spaceship.getX()][spaceship.getY()] = null;
             spaceship.setX(newX);
             spaceship.setY(newY);
+        }
+        else if (!isValidMove(newX, newY)) {
+            System.out.println("Moving Failed! out of bound x or y!");
+        }
+        else if (isCollision(newX, newY)) {
+            System.out.println("Moving Failed! the position is filled with another spaceship!");
         }
     }
     /**
@@ -159,16 +164,16 @@ public class GalacticMap {
      *
      */
     private boolean isCollision(int newX, int newY) {
+        boolean decision = false;
         for(Spaceship[] row : grid){
             for(Spaceship element : row){
-                if(element != null){
-
+                if(element == null){
+                    decision = true;
                 }
             }
         }
-        return false;
         // Check if the new position is occupied by another spaceship
-
+        return decision;
     }
 
     /**
