@@ -188,16 +188,14 @@ public class GalacticMap {
         int x = spaceship.getX();
         int y = spaceship.getY();
 
-        int size = 0;
-        for(Spaceship[] row : grid){
-            size ++;
-        }
-
-        if (x >= 0 && x < size && y >= 0 && y < size && grid[x][y] == null) {
+        if (!isCollision(x, y) && isValidMove(x, y)) {
             grid[x][y] = spaceship;
         }
-        else {
-            throw new IllegalArgumentException("Invalid position to add spaceship");
+        else if (isCollision(x, y)){
+            throw new IllegalArgumentException("Wrong input file! the position is filled with another item!");
+        }
+        else if (!isValidMove(x, y)) {
+            throw new ArrayIndexOutOfBoundsException("Wrong input file! position is outside of the map!");
         }
     }
 
