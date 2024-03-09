@@ -123,7 +123,12 @@ public class GalacticMap {
      */
     public void moveSpaceshipTo(Spaceship spaceship, int newX, int newY) {
         // ....
-
+        if (!isCollision(newX, newY) && isValidMove(newX, newY)){
+            grid[newX][newY] = spaceship;
+            grid[spaceship.getX()][spaceship.getY()] = null;
+            spaceship.setX(newX);
+            spaceship.setY(newY);
+        }
     }
     /**
      * Checks if the specified coordinates represent a valid move within the GalacticMap grid.
@@ -156,7 +161,9 @@ public class GalacticMap {
     private boolean isCollision(int newX, int newY) {
         for(Spaceship[] row : grid){
             for(Spaceship element : row){
-                if(element != null){}
+                if(element != null){
+
+                }
             }
         }
         return false;
