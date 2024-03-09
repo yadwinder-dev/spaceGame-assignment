@@ -80,7 +80,7 @@ public abstract class Spaceship {
      */
     // getY
     protected int getY(){
-        return x;
+        return y;
 
     }
 

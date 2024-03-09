@@ -127,6 +127,7 @@ public class GalacticMap {
             grid[newX][newY] = spaceship;
             spaceship.setX(newX);
             spaceship.setY(newY);
+            toString();
         }
         else if (!isValidMove(newX, newY)) {
             System.out.println("Moving Failed! out of bound x or y!");
