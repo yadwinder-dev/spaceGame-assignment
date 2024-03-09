@@ -79,15 +79,30 @@ public class GalacticMap {
      */
     @Override
     public String toString() {
+        String grid_row = "";
         for (Spaceship[] row : grid){
-            String grid_row = "";
             for (Spaceship element : row){
                 if (element != null) {
-                    grid_row += "[ " + 
+                    SpaceshipType type = element.getType();
+                    switch (type) {
+                        case CARGOSHIP:
+                            grid_row += "C-" + element;
+                            break;
+                    
+                        case FIGHTER:
+                            grid_row += "F-" + element;
+                            this.fighterNumber += 1;
+                            break;
+
+                        case EXPLORER:
+                            grid_row += "E-" + element;
+                            break;
+                    }
                 }
             }
+            grid_row += "\n";
         }
-        return null;
+        return grid_row;
     }
 
     /**
