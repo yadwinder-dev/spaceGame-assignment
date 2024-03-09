@@ -25,7 +25,12 @@ public abstract class Spaceship {
      *
      */
     // constructor goes here...
-    public Spaceship(String id, int x, int y, SpaceshipType type){}
+    public Spaceship(String id, int x, int y, SpaceshipType type){
+        this.id = id;
+        this.x = x;
+        this.y = y;
+        this.type = type;
+    }
 
     /**
      * Abstract method to define the movement behavior of the spaceship.

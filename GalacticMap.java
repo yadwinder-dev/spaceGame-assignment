@@ -83,7 +83,7 @@ public class GalacticMap {
             String grid_row = "";
             for (Spaceship element : row){
                 if (element != null) {
-                    grid_row += "[ "
+                    grid_row += "[ " + 
                 }
             }
         }
@@ -164,7 +164,7 @@ public class GalacticMap {
         for(Spaceship[] row : grid){
             size ++;
         }
-        
+
         if (x >= 0 && x < size && y >= 0 && y < size && grid[x][y] == null) {
             grid[x][y] = spaceship;
         }

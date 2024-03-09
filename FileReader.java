@@ -45,6 +45,7 @@ public class FileReader {
                         String key = line_partition[1];
                         String value = line_partition[2];
                         String type = line_partition[0];
+
                         if(key.length() != 5){
                             throw new IllegalArgumentException("Invalid ID length: " + key);
                         }
@@ -65,9 +66,6 @@ public class FileReader {
                         if (X < 0 || Y < 0 || X >= Integer.valueOf(data.get("size")) || Y >= Integer.valueOf(data.get("size"))) {
                             throw new ArrayIndexOutOfBoundsException("Wrong input file! position is out of map!");
                         }
-                        else{
-                            GalacticMap.placeSpaceship()
-                        }
                         for(String loop : data.values()){
                             String[] XY_check = loop.split(" ");
                             int X_check = Integer.valueOf(XY_check[0]);
@@ -75,6 +73,7 @@ public class FileReader {
                             if (X == X_check && Y == Y_check) {
                                 throw new IllegalArgumentException("Wrong input file! the position is filled with another item!");
                             }
+                            
                         }
                             
                         for(int i = 0; i < value_partition.length; i ++){
@@ -110,6 +109,22 @@ public class FileReader {
         }
         catch (IOException e){
             throw new UncheckedIOException(new IOException("File not found: " + fileName));
+        }
+
+        for(String key : data.keySet()){
+            String[] value_partition = data.get(key).split(" ");
+            if (key.startsWith("c")) {
+                Spaceship cargo = new CargoShip(key, Integer.valueOf(value_partition[0]), Integer.valueOf(value_partition[1]),  Integer.valueOf(value_partition[2]),  Integer.valueOf(value_partition[3]),  Integer.valueOf(value_partition[4]),  Integer.valueOf(value_partition[5]));
+                map.placeSpaceship(cargo);
+            }
+            if (key.startsWith("f")) {
+                Spaceship fighter = new FighterShip(key, Integer.valueOf(value_partition[0]), Integer.valueOf(value_partition[1]), Integer.valueOf(value_partition[2]));
+                map.placeSpaceship(fighter);
+            }
+            if (key.startsWith("e")) {
+                Spaceship explorer = new FighterShip(key, Integer.valueOf(value_partition[0]), Integer.valueOf(value_partition[1]), Integer.valueOf(value_partition[2]));
+                map.placeSpaceship(explorer);
+            }
         }
         
         return map;
