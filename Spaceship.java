@@ -101,7 +101,7 @@ public abstract class Spaceship {
      */
     // setX
     public void setX(int newX){
-
+        this.x = newX;
     }
 
     /**
@@ -111,7 +111,7 @@ public abstract class Spaceship {
      */
     // setY
     public void setY(int newY){
-        
+        this.y = newY;
     }
 
 
