@@ -28,6 +28,8 @@ public class FileReader {
         // Your code goes here ....
         GalacticMap map = new GalacticMap(0);
         HashMap<String, String> data = new HashMap<>();
+        HashMap<String, String> type_data = new HashMap<>();
+
         try{
             Scanner file_reader = new Scanner(new File(fileName));
             while(file_reader.hasNextLine()){
@@ -86,6 +88,7 @@ public class FileReader {
                             }
                         }
                         data.put(key, value);
+                        type_data.put(key, type);
                     }
                     else{
                         String key = "size";
@@ -114,17 +117,19 @@ public class FileReader {
 
         for(String key : data.keySet()){
             String[] value_partition = data.get(key).split(" ");
-            if (key.startsWith("c")) {
-                Spaceship cargo = new CargoShip(key, Integer.valueOf(value_partition[0]), Integer.valueOf(value_partition[1]),  Integer.valueOf(value_partition[2]),  Integer.valueOf(value_partition[3]),  Integer.valueOf(value_partition[4]),  Integer.valueOf(value_partition[5]));
-                map.placeSpaceship(cargo);
-            }
-            if (key.startsWith("f")) {
-                Spaceship fighter = new FighterShip(key, Integer.valueOf(value_partition[0]), Integer.valueOf(value_partition[1]), Integer.valueOf(value_partition[2]));
-                map.placeSpaceship(fighter);
-            }
-            if (key.startsWith("e")) {
-                Spaceship explorer = new ExplorerShip(key, Integer.valueOf(value_partition[0]), Integer.valueOf(value_partition[1]), Integer.valueOf(value_partition[2]));
-                map.placeSpaceship(explorer);
+            if (key != "size") {
+                if (type_data.get(key).equals("CARGOSHIP")) {
+                    Spaceship cargo = new CargoShip(key, Integer.valueOf(value_partition[0]), Integer.valueOf(value_partition[1]),  Integer.valueOf(value_partition[2]),  Integer.valueOf(value_partition[3]),  Integer.valueOf(value_partition[4]),  Integer.valueOf(value_partition[5]));
+                    map.placeSpaceship(cargo);
+                }
+                if (type_data.get(key).equals("FIGHTER")) {
+                    Spaceship fighter = new FighterShip(key, Integer.valueOf(value_partition[0]), Integer.valueOf(value_partition[1]), Integer.valueOf(value_partition[2]));
+                    map.placeSpaceship(fighter);
+                }
+                if (type_data.get(key).equals("EXPLORER")) {
+                    Spaceship explorer = new ExplorerShip(key, Integer.valueOf(value_partition[0]), Integer.valueOf(value_partition[1]), Integer.valueOf(value_partition[2]));
+                    map.placeSpaceship(explorer);
+                }
             }
         }
         
