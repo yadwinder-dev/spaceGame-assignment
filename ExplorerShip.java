@@ -30,7 +30,14 @@ public class ExplorerShip extends Spaceship {
     @Override
     public void move(GalacticMap galacticMap) {
         System.out.print("........Moving.......");
-
+        if (moveHorizontally) {
+            galacticMap.moveSpaceshipTo(getID(), getX()+ 1, getY());
+            moveHorizontally = false;
+        }
+        else if (!moveHorizontally) {
+            galacticMap.moveSpaceshipTo(getID(), getX(), getY() + 1);
+            moveHorizontally = true;
+        }
         // Implementation for explorer ship movement
         // they move in a zigzag pattern, alternating between horizontal and vertical movements.
 
@@ -45,6 +52,7 @@ public class ExplorerShip extends Spaceship {
     @Override
     public void interact(GalacticMap galacticMap, Spaceship other) {
         System.out.println(".........interacting...........with.... " + other.getName());
+        
 
         // Implementation for explorer ship interaction
     }
