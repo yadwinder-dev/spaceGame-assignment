@@ -43,9 +43,29 @@ public class CargoShip extends Spaceship {
     public void move(GalacticMap galacticMap) {
         Spaceship spaceship = galacticMap.getRandomSpaceship();
         if (spaceship.getType().equals(SpaceshipType.CARGOSHIP)) {
-            System.out.print("........Moving.......");
-            if (reachedDestination) {
-                
+            if (getX() == targetX && getY() == targetY) {
+                System.out.println(spaceship.getType() + ": " + spaceship.getID() + " is already in destination");
+            }
+            else{
+                System.out.print("........Moving.......");
+                if (getX() < targetX) {
+                    System.out.println("Start moving " + spaceship + " to the position: (" + (getX() + 1) + "," + getY() + ")\n");
+                    galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY());
+                }
+                else if (getX() > targetX) {
+                    System.out.println("Start moving " + spaceship + " to the position: (" + (getX() - 1) + "," + getY() + ")\n");
+                    galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY());
+                }
+                else if (getX() == targetX) {
+                    if (getY() < targetY) {
+                        System.out.println("Start moving " + spaceship + " to the position: (" + getX() + "," + (getY() + 1) + ")\n");
+                        galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
+                    }
+                    else if (getY() > targetY) {
+                        System.out.println("Start moving " + spaceship + " to the position: (" + getX() + "," + (getY() - 1) + ")\n");
+                        galacticMap.moveSpaceshipTo(spaceship, getX(), getY() - 1);
+                    }
+                }
             }
         }
         // CargoShip-specific movement logic
