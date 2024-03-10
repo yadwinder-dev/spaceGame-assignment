@@ -49,16 +49,15 @@ public class FileReader {
                         if(key.length() != 5){
                             throw new IllegalArgumentException("Invalid ID length: " + key);
                         }
-                        if(type != "FIGHTER" && type != "EXPLORER" && type != "CARGOSHIP"){
+                        if(! type.equals("FIGHTER") && ! type.equals("EXPLORER") && ! type.equals("CARGOSHIP")){
                             throw new IllegalArgumentException("Invalid spaceship type: " + type);
                         }
-                        if(key.startsWith("c") && line_partition.length < 8){
+                        if(type.equals("CARGOSHIP") && line.split(" ").length < 8){
                             throw new IllegalArgumentException("Invalid data format: Missing map size.");
                         }
                         if(data.containsKey(key)){
                             throw new IllegalArgumentException("Non-unique ID: " + key);
                         }
-                        data.put(key, value);
                         String[] value_partition = value.split(" ");
 
                         int X = Integer.valueOf(value_partition[0]);
@@ -67,13 +66,14 @@ public class FileReader {
                             throw new ArrayIndexOutOfBoundsException("Wrong input file! position is out of map!");
                         }
                         for(String loop : data.values()){
-                            String[] XY_check = loop.split(" ");
-                            int X_check = Integer.valueOf(XY_check[0]);
-                            int Y_check = Integer.valueOf(XY_check[1]);
-                            if (X == X_check && Y == Y_check) {
-                                throw new IllegalArgumentException("Wrong input file! the position is filled with another item!");
+                            if(loop.length() >= 2){
+                                String[] XY_check = loop.split(" ");
+                                int X_check = Integer.valueOf(XY_check[0]);
+                                int Y_check = Integer.valueOf(XY_check[1]);
+                                if (X == X_check && Y == Y_check) {
+                                    throw new IllegalArgumentException("Wrong input file! the position is filled with another item!");
+                                }
                             }
-                            
                         }
                             
                         for(int i = 0; i < value_partition.length; i ++){
@@ -85,6 +85,7 @@ public class FileReader {
                                 throw new NumberFormatException("Invalid data format: Unable to parse numeric value.");
                             }
                         }
+                        data.put(key, value);
                     }
                     else{
                         String key = "size";
