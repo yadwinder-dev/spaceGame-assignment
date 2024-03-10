@@ -29,17 +29,17 @@ public class ExplorerShip extends Spaceship {
      */
     @Override
     public void move(GalacticMap galacticMap) {
-        Spaceship spaceship = galacticMap.getRandomSpaceship();
+        Spaceship spaceship = galacticMap.getSpaceshipAt(getX(), getY());
         if (spaceship.getType().equals(SpaceshipType.EXPLORER)) {
             System.out.print("........Moving.......");
 
             if (moveHorizontally) {
-                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() + 1) + ")\n");
+                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() + 1) + ")");
                 galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
                 moveHorizontally = false;
             }
             else if (!moveHorizontally) {
-                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + getY() + ")\n");
+                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + getY() + ")");
                 galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY());
                 moveHorizontally = true;
             }

@@ -41,7 +41,7 @@ public class CargoShip extends Spaceship {
      */
     @Override
     public void move(GalacticMap galacticMap) {
-        Spaceship spaceship = galacticMap.getRandomSpaceship();
+        Spaceship spaceship = galacticMap.getSpaceshipAt(getX(), getY());
         if (spaceship.getType().equals(SpaceshipType.CARGOSHIP)) {
             if (getX() == targetX && getY() == targetY) {
                 System.out.println(spaceship.getType() + ": " + spaceship.getID() + " is already in destination");
@@ -49,20 +49,20 @@ public class CargoShip extends Spaceship {
             else{
                 System.out.print("........Moving.......");
                 if (getX() < targetX) {
-                    System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + getY() + ")\n");
+                    System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + getY() + ")");
                     galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY());
                 }
                 else if (getX() > targetX) {
-                    System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() - 1) + "," + getY() + ")\n");
+                    System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() - 1) + "," + getY() + ")");
                     galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY());
                 }
                 else if (getX() == targetX) {
                     if (getY() < targetY) {
-                        System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() + 1) + ")\n");
+                        System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() + 1) + ")");
                         galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
                     }
                     else if (getY() > targetY) {
-                        System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() - 1) + ")\n");
+                        System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() - 1) + ")");
                         galacticMap.moveSpaceshipTo(spaceship, getX(), getY() - 1);
                     }
                 }
