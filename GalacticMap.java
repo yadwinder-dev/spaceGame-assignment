@@ -84,24 +84,29 @@ public class GalacticMap {
             for (Spaceship element : row){
                 if (element != null) {
                     SpaceshipType type = element.getType();
+                    String id = element.getID();
                     switch (type) {
                         case CARGOSHIP:
-                            grid_row += "C-" + element;
+                            grid_row += "[ C-" + id + " ]";
                             break;
                     
                         case FIGHTER:
-                            grid_row += "F-" + element;
+                            grid_row += "[ F-" + id + " ]";
                             this.fighterNumber += 1;
                             break;
 
                         case EXPLORER:
-                            grid_row += "E-" + element;
+                            grid_row += "[ E-" + id + " ]";
                             break;
                     }
+                }
+                else {
+                    grid_row += "[         ]";
                 }
             }
             grid_row += "\n";
         }
+        System.out.println(grid_row);
         return grid_row;
     }
 
