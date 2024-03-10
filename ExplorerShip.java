@@ -30,12 +30,13 @@ public class ExplorerShip extends Spaceship {
     @Override
     public void move(GalacticMap galacticMap) {
         System.out.print("........Moving.......");
+        Spaceship spaceship = galacticMap.getSpaceshipAt(getX(), getY());
         if (moveHorizontally) {
-            galacticMap.moveSpaceshipTo(getID(), getX()+ 1, getY());
+            galacticMap.moveSpaceshipTo(spaceship, getX()+ 1, getY());
             moveHorizontally = false;
         }
         else if (!moveHorizontally) {
-            galacticMap.moveSpaceshipTo(getID(), getX(), getY() + 1);
+            galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
             moveHorizontally = true;
         }
         // Implementation for explorer ship movement

@@ -168,7 +168,7 @@ public class GalacticMap {
     private boolean isCollision(int newX, int newY) {
         boolean decision = true;
         Spaceship check_place = getSpaceshipAt(newX, newY);
-        if (check_place != null) {
+        if (check_place == null) {
             decision = !decision;
         }
         // Check if the new position is occupied by another spaceship
