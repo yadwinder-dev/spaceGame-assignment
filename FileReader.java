@@ -49,7 +49,7 @@ public class FileReader {
                         if(key.length() != 5){
                             throw new IllegalArgumentException("Invalid ID length: " + key);
                         }
-                        if(! type.equals("FIGHTER") && ! type.equals("EXPLORER") && ! type.equals("CARGOSHIP")){
+                        if(!type.equals("FIGHTER") && !type.equals("EXPLORER") && !type.equals("CARGOSHIP")){
                             throw new IllegalArgumentException("Invalid spaceship type: " + type);
                         }
                         if(type.equals("CARGOSHIP") && line.split(" ").length < 8){

@@ -132,7 +132,7 @@ public class GalacticMap {
             removeSpaceshipAt(spaceship.getX(), spaceship.getY());
             spaceship.setX(newX);
             spaceship.setY(newY);
-            toString();
+            System.out.println("Moving configuration:\n" + toString());
         }
         else if (!isValidMove(newX, newY)) {
             System.out.println("Moving Failed! out of bound x or y!");
