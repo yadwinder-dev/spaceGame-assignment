@@ -34,12 +34,12 @@ public class ExplorerShip extends Spaceship {
             System.out.print("........Moving.......");
 
             if (moveHorizontally) {
-                System.out.println("Start moving " + spaceship + " to the position: (" + getX() + "," + (getY() + 1) + ")\n");
+                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() + 1) + ")\n");
                 galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
                 moveHorizontally = false;
             }
             else if (!moveHorizontally) {
-                System.out.println("Start moving " + spaceship + " to the position: (" + (getX() + 1) + "," + getY() + ")\n");
+                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + getY() + ")\n");
                 galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY());
                 moveHorizontally = true;
             }
