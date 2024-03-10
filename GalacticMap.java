@@ -166,13 +166,10 @@ public class GalacticMap {
      *
      */
     private boolean isCollision(int newX, int newY) {
-        boolean decision = false;
-        for(Spaceship[] row : grid){
-            for(Spaceship element : row){
-                if(element == null){
-                    decision = true;
-                }
-            }
+        boolean decision = true;
+        Spaceship check_place = getSpaceshipAt(newX, newY);
+        if (check_place != null) {
+            decision = !decision;
         }
         // Check if the new position is occupied by another spaceship
         return decision;
