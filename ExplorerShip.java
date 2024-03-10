@@ -29,18 +29,20 @@ public class ExplorerShip extends Spaceship {
      */
     @Override
     public void move(GalacticMap galacticMap) {
-        Spaceship spaceship = galacticMap.getSpaceshipAt(getX(), getY());
-        System.out.print("........Moving.......");
+        Spaceship spaceship = galacticMap.getRandomSpaceship();
+        if (spaceship.getType().equals(SpaceshipType.CARGOSHIP)) {
+            System.out.print("........Moving.......");
 
-        if (moveHorizontally) {
-            System.out.println("Start moving " + spaceship + " to the position: (" + getX() + "," + (getY() + 1) + ")\n");
-            galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
-            moveHorizontally = false;
-        }
-        else if (!moveHorizontally) {
-            System.out.println("Start moving " + spaceship + " to the position: (" + (getX() + 1) + "," + getY() + ")\n");
-            galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY());
-            moveHorizontally = true;
+            if (moveHorizontally) {
+                System.out.println("Start moving " + spaceship + " to the position: (" + getX() + "," + (getY() + 1) + ")\n");
+                galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
+                moveHorizontally = false;
+            }
+            else if (!moveHorizontally) {
+                System.out.println("Start moving " + spaceship + " to the position: (" + (getX() + 1) + "," + getY() + ")\n");
+                galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY());
+                moveHorizontally = true;
+            }
         }
         // Implementation for explorer ship movement
         // they move in a zigzag pattern, alternating between horizontal and vertical movements.

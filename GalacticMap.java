@@ -128,7 +128,7 @@ public class GalacticMap {
      */
     public void moveSpaceshipTo(Spaceship spaceship, int newX, int newY) {
         // ....
-        if (!isCollision(newX, newY) && isValidMove(newX, newY)){
+        if (isValidMove(newX, newY) && !isCollision(newX, newY)){
             grid[newX][newY] = spaceship;
             removeSpaceshipAt(spaceship.getX(), spaceship.getY());
             spaceship.setX(newX);

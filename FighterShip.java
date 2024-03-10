@@ -40,8 +40,43 @@ public class FighterShip extends Spaceship {
      */
     @Override
     public void move(GalacticMap galacticMap) {
-        System.out.print("........Moving.......");
+        Spaceship spaceship = galacticMap.getRandomSpaceship();
+        if (spaceship.getType().equals(SpaceshipType.FIGHTER)) {
+            System.out.print("........Moving.......\n");
 
+            if (getRandomDirection() == 0) {
+                galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY());
+
+            }
+            else if (getRandomDirection() == 1) {
+                galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY());
+
+            }
+            else if (getRandomDirection() == 2) {
+                galacticMap.moveSpaceshipTo(spaceship, getX(), getY() - 1);
+
+            }
+            else if (getRandomDirection() == 3) {
+                galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
+
+            }
+            else if (getRandomDirection() == 4) {
+                galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY() + 1);
+
+            }
+            else if (getRandomDirection() == 5) {
+                galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY() - 1);
+
+            }
+            else if (getRandomDirection() == 6) {
+                galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY() + 1);
+
+            }
+            else if (getRandomDirection() == 7) {
+                galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY() - 1);
+
+            }
+        }
         // Implementation for fighter ship movement
 
     }
