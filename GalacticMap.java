@@ -106,7 +106,6 @@ public class GalacticMap {
             }
             grid_row += "\n";
         }
-        System.out.println(grid_row);
         return grid_row;
     }
 

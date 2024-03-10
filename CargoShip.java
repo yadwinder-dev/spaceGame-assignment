@@ -44,6 +44,9 @@ public class CargoShip extends Spaceship {
         Spaceship spaceship = galacticMap.getRandomSpaceship();
         if (spaceship.getType().equals(SpaceshipType.CARGOSHIP)) {
             System.out.print("........Moving.......");
+            if (reachedDestination) {
+                
+            }
         }
         // CargoShip-specific movement logic
 
