@@ -123,7 +123,7 @@ public class FileReader {
                 map.placeSpaceship(fighter);
             }
             if (key.startsWith("e")) {
-                Spaceship explorer = new FighterShip(key, Integer.valueOf(value_partition[0]), Integer.valueOf(value_partition[1]), Integer.valueOf(value_partition[2]));
+                Spaceship explorer = new ExplorerShip(key, Integer.valueOf(value_partition[0]), Integer.valueOf(value_partition[1]), Integer.valueOf(value_partition[2]));
                 map.placeSpaceship(explorer);
             }
         }
