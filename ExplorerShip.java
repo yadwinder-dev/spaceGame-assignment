@@ -30,7 +30,7 @@ public class ExplorerShip extends Spaceship {
     @Override
     public void move(GalacticMap galacticMap) {
         Spaceship spaceship = galacticMap.getRandomSpaceship();
-        if (spaceship.getType().equals(SpaceshipType.CARGOSHIP)) {
+        if (spaceship.getType().equals(SpaceshipType.EXPLORER)) {
             System.out.print("........Moving.......");
 
             if (moveHorizontally) {
