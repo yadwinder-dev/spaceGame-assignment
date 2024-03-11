@@ -98,7 +98,8 @@ public class FighterShip extends Spaceship {
         }
         else if (calculateDistance(other) <= damage) {
             System.out.println(getName() + " destroyed spaceship: " + other.getName());
-            System.out.println("Interaction Configuration:\n" + toString());
+            galacticMap.removeSpaceshipAt(other.getX() , other.getY());
+            System.out.println("Interaction Configuration:\n" + galacticMap.toString());
         }
         else{
             System.out.println("damage is less than distance!");
