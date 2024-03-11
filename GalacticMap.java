@@ -208,7 +208,22 @@ public class GalacticMap {
      *
      */
     public boolean allCargoesReachedDestination() {
-        return false;
+        boolean decision = false;
+        int cargo_count = 0;
+        for (Spaceship[] row : grid) {
+            for (Spaceship element : row) {
+                if (element != null) {
+                    if (element.getType() == SpaceshipType.CARGOSHIP) {
+                        cargo_count ++;
+                        CargoShip cargoShip = (CargoShip) element;
+                        if (element.getX() == cargoShip.getTargetX() && element.getY() == cargoShip.getTargetY()) {
+                            decision = true;
+                        }
+                    }
+                }
+            }
+        }
+        return decision;
         //...
         // Check if all cargoes have reached their destination
         //...
@@ -222,8 +237,20 @@ public class GalacticMap {
      *
      */
     public boolean allExplorersAndCargoesRemoved() {
-        return false;
-
+        int ship_count = 0;
+        for (Spaceship[ ] row: grid){
+            for(Spaceship spaceship : row){
+                if((spaceship != null) && (spaceship.getType() == SpaceshipType.CARGOSHIP || spaceship.getType() == SpaceshipType.EXPLORER)){
+                    ship_count ++;
+                }
+            }
+        }
+        if (ship_count == 0) {
+            return true;
+        }
+        else {
+            return false;
+        }
     }
 
     /**

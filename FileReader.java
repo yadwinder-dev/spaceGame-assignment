@@ -31,11 +31,14 @@ public class FileReader {
         HashMap<String, String> type_data = new HashMap<>();
 
         try{
+            /**
+             * If the file opens this code runs.
+             */
             Scanner file_reader = new Scanner(new File(fileName));
-            while(file_reader.hasNextLine()){
+            while(file_reader.hasNextLine()){ //This while loop runs until there is no more lines left to be read in the file.
                 String line = file_reader.nextLine();
                 if (line == "") {
-                    continue;
+                    continue; //Used to ignore the empty line and procceed to next.
                 }
                 else{
                     String[] line_partition = line.split(" ", 3);
