@@ -99,8 +99,17 @@ public class FighterShip extends Spaceship {
     public void interact(GalacticMap galacticMap, Spaceship other) {
         System.out.println(".........interacting...........with.... " + other.getName());
 
+        if (other.getType() == SpaceshipType.FIGHTER) {
+            System.out.println("fighters do not fight with fighters!");
+        }
+        else if (calculateDistance(other) <= damage) {
+            System.out.println(getName() + " destroyed spaceship: " + other.getName());
+            System.out.println("Interaction Configuration:\n" + toString());
+        }
+        else{
+            System.out.println("damage is less than distance!");
+        }
         // Implementation for fighter ship interaction (e.g., combat)
 
     }
 }
-
