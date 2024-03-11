@@ -218,6 +218,9 @@ public class GalacticMap {
                 }
             }
         }
+        if (cargo_count == 0) {
+            decision = false;
+        }
         return decision;
         //...
         // Check if all cargoes have reached their destination
