@@ -41,48 +41,42 @@ public class FighterShip extends Spaceship {
     @Override
     public void move(GalacticMap galacticMap) {
         Spaceship spaceship = galacticMap.getSpaceshipAt(getX(), getY());
-        if (spaceship.getType().equals(SpaceshipType.FIGHTER)) {
-            System.out.print("........Moving.......");
+        System.out.print("........Moving.......");
 
-            if (getRandomDirection() == 0) {
-                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() - 1) + "," + getY() + ")");
-                galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY());
-            }
-            else if (getRandomDirection() == 1) {
-                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + getY() + ")");
-                galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY());
+        if (getRandomDirection() == 0) {
+            System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() - 1) + "," + getY() + ")");
+            galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY());
+        }
+        else if (getRandomDirection() == 1) {
+            System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + getY() + ")");
+            galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY());
+        }
+        else if (getRandomDirection() == 2) {
+            System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() - 1) + ")");
+            galacticMap.moveSpaceshipTo(spaceship, getX(), getY() - 1);
+        }
+        else if (getRandomDirection() == 3) {
+            System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() + 1) + ")");
+            galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
+        }
+        else if (getRandomDirection() == 4) {
+            System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + (getY() + 1) + ")");
+            galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY() + 1);
 
-            }
-            else if (getRandomDirection() == 2) {
-                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() - 1) + ")");
-                galacticMap.moveSpaceshipTo(spaceship, getX(), getY() - 1);
+        }
+        else if (getRandomDirection() == 5) {
+            System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + (getY() - 1) + ")");
+            galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY() - 1);
 
-            }
-            else if (getRandomDirection() == 3) {
-                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() + 1) + ")");
-                galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
+        }
+        else if (getRandomDirection() == 6) {
+            System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() - 1) + "," + (getY() + 1) + ")");
+            galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY() + 1);
 
-            }
-            else if (getRandomDirection() == 4) {
-                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + (getY() + 1) + ")");
-                galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY() + 1);
-
-            }
-            else if (getRandomDirection() == 5) {
-                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + (getY() - 1) + ")");
-                galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY() - 1);
-
-            }
-            else if (getRandomDirection() == 6) {
-                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() - 1) + "," + (getY() + 1) + ")");
-                galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY() + 1);
-
-            }
-            else if (getRandomDirection() == 7) {
-                System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() - 1) + "," + (getY() - 1) + ")");
-                galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY() - 1);
-
-            }
+        }
+        else if (getRandomDirection() == 7) {
+            System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() - 1) + "," + (getY() - 1) + ")");
+            galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY() - 1);
         }
         // Implementation for fighter ship movement
 

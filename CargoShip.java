@@ -92,6 +92,21 @@ public class CargoShip extends Spaceship {
     public void interact(GalacticMap galacticMap, Spaceship other) {
 
         System.out.println(".........interacting...........with.... " + other.getName());
+        CargoShip cargoShip = (CargoShip) other;
+
+
+        if (galacticMap.getSpaceshipAt(getX(), getY()) == other) {
+            System.out.println("CargoShip cannot interact with itself");
+        }
+        else if (other.getType() == SpaceshipType.FIGHTER || other.getType() == SpaceshipType.EXPLORER) {
+            System.out.println("CargoShip cannot interact with " + other.getType());
+        }
+        else if (getCurrentCargo() <= cargoShip.getCurrentCargo()) {
+            
+        }
+        else{
+            System.out.println("Spaceship: " + other.getName() + " is not in the scan-range");
+        }
 
         // CargoShip interaction logic
     }
