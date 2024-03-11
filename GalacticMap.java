@@ -148,12 +148,7 @@ public class GalacticMap {
      *
      */
     private boolean isValidMove(int newX, int newY) {
-        int size = 0;
-        for(Spaceship[] row : grid){
-            size ++;
-        }
-
-        if(newX >= 0 && newX < size && newY >= 0 && newY < size){
+        if(newX >= 0 && newX < grid.length && newY >= 0 && newY < grid.length){
             return true;
         }
         else{
@@ -260,19 +255,19 @@ public class GalacticMap {
      *
      */
     public boolean allFightersReported() {
-        HashSet<FighterShip> reportedFighters = new HashSet<>();
-
         for (Spaceship[] row : grid) {
-        for (Spaceship element : row) {
-            if (element != null && element.getType() == SpaceshipType.EXPLORER) {
-                ExplorerShip explorer = (ExplorerShip) element;
-                // Add all reported fighters to the set
-
+            for (Spaceship element : row) {
+                if (element != null && element.getType() == SpaceshipType.FIGHTER) {
+                    addOneFighter(); //Add one to the number of reported fighters
+                }
             }
         }
-    }
-        return false;
+        if (fighterNumber == reportList.size()) {
+            return true;
+        }
+        else{
+            return false;
+        }
         // Check if explorers have interacted/reported all fighters
-
     }
 }
