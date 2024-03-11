@@ -41,26 +41,26 @@ public class FileReader {
                     continue; //Used to ignore the empty line and procceed to next.
                 }
                 else{
-                    String[] line_partition = line.split(" ", 3);
-                    String[] length_check = line.split(" ");
-                    if(line_partition.length >= 2){
-                        if(length_check.length < 5){
+                    String[] line_partition = line.split(" ", 3);//Divides the line into 3 elements.
+                    String[] length_check = line.split(" ");//used for length checking.
+                    if(line_partition.length >= 2){ //Used to ignore the line that contains the size of grid, to avoid any error.
+                        if(length_check.length < 5){ //if any line has less than 5 elements, means there is something missing.
                             throw new IllegalArgumentException("Invalid data format: Missing spaceship attributes.");
                         }
-                        String key = line_partition[1];
-                        String value = line_partition[2];
-                        String type = line_partition[0];
+                        String key = line_partition[1]; //Stores id as key
+                        String value = line_partition[2]; // stores rest of the  info as value
+                        String type = line_partition[0]; //stores spaceship type as type
 
-                        if(key.length() != 5){
+                        if(key.length() != 5){ //if id length is not 5.
                             throw new IllegalArgumentException("Invalid ID length: " + key);
                         }
-                        if(!type.equals("FIGHTER") && !type.equals("EXPLORER") && !type.equals("CARGOSHIP")){
+                        if(!type.equals("FIGHTER") && !type.equals("EXPLORER") && !type.equals("CARGOSHIP")){ //if type is not among these types, then throws error.
                             throw new IllegalArgumentException("Invalid spaceship type: " + type);
                         }
-                        if(type.equals("CARGOSHIP") && line.split(" ").length < 8){
+                        if(type.equals("CARGOSHIP") && line.split(" ").length < 8){ //cargoship should have 8 elements in its line, if less, this means something is missing.
                             throw new IllegalArgumentException("Invalid data format: Missing map size.");
                         }
-                        if(data.containsKey(key)){
+                        if(data.containsKey(key)){//if the key(id) already exists in the hashmap then it throws error as IDs should be unique.
                             throw new IllegalArgumentException("Non-unique ID: " + key);
                         }
                         String[] value_partition = value.split(" ");
