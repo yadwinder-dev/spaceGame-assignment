@@ -6,6 +6,9 @@ import java.util.Random;
  * The Game class simulates a space exploration game where spaceships interact within a galactic map.
  * It initializes the game, executes the game loop, and checks for end conditions.
  * @author Parisa Daeijavad
+ * @name Yadwinder Singh Dhaliwal
+ * @date March 10, 2024
+ * @tutorial T05
  */
 public class Game {
     /**
