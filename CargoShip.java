@@ -78,7 +78,7 @@ public class CargoShip extends Spaceship {
                     }
                 }
                 catch(Exception e){
-                    throw new ArrayIndexOutOfBoundsException("Wrong input file! position is outside of themap!");
+                    System.out.println("Moving Failed! out of bound x or y!");
                 }
             }
         // CargoShip-specific movement logic

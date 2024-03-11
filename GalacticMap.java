@@ -204,6 +204,7 @@ public class GalacticMap {
      */
     public boolean allCargoesReachedDestination() {
         boolean decision = false;
+        int cargo_destination = 0;
         int cargo_count = 0;
         for (Spaceship[] row : grid) {
             for (Spaceship element : row) {
@@ -212,15 +213,16 @@ public class GalacticMap {
                         cargo_count ++;
                         CargoShip cargoShip = (CargoShip) element;
                         if (element.getX() == cargoShip.getTargetX() && element.getY() == cargoShip.getTargetY()) {
-                            decision = true;
+                            cargo_destination ++;
                         }
                     }
                 }
             }
         }
-        if (cargo_count == 0) {
-            decision = false;
+        if ( cargo_count > 0 && cargo_destination == cargo_count) {
+            decision = true;
         }
+
         return decision;
         //...
         // Check if all cargoes have reached their destination
