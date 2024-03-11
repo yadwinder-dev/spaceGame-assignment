@@ -92,8 +92,6 @@ public class CargoShip extends Spaceship {
     public void interact(GalacticMap galacticMap, Spaceship other) {
 
         System.out.println(".........interacting...........with.... " + other.getName());
-        CargoShip cargoShip = (CargoShip) other;
-
 
         if (galacticMap.getSpaceshipAt(getX(), getY()) == other) {
             System.out.println("CargoShip cannot interact with itself");
@@ -101,8 +99,15 @@ public class CargoShip extends Spaceship {
         else if (other.getType() == SpaceshipType.FIGHTER || other.getType() == SpaceshipType.EXPLORER) {
             System.out.println("CargoShip cannot interact with " + other.getType());
         }
-        else if (getCurrentCargo() <= cargoShip.getCurrentCargo()) {
-            
+        else if (other.getType() == SpaceshipType.CARGOSHIP) {
+            CargoShip cargoShip = (CargoShip) other;
+            double cargoAmount = (currentCargo -  cargoShip.getCurrentCargo() ) / 2 ;
+            if (cargoAmount > 0) {
+                unloadCargo(cargoAmount);
+            }
+            else if (cargoAmount < 0) {
+                loadCargo(cargoAmount);
+            }
         }
         else{
             System.out.println("Spaceship: " + other.getName() + " is not in the scan-range");
@@ -117,7 +122,12 @@ public class CargoShip extends Spaceship {
      * ...........
      */
     public void loadCargo(double cargoAmount) {
-
+        if (cargoAmount <= cargoCapacity - currentCargo) {
+            this.currentCargo += cargoAmount;
+        }
+        else {
+            System.out.println("Cargo capacity exceeded! Cannot load cargo onto C-" + getID());
+        }
     }
 
     /**
@@ -126,7 +136,12 @@ public class CargoShip extends Spaceship {
      * ..............
      */
     public void unloadCargo(double cargoAmount) {
-
+        if (cargoAmount <= currentCargo) {
+            this.currentCargo -= cargoAmount;
+        }
+        else {
+            System.out.println("Requested cargo amount is more than the current cargo on C-" + getID());
+        }
     }
 
     /**
