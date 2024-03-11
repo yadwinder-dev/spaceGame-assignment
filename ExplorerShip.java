@@ -58,8 +58,24 @@ public class ExplorerShip extends Spaceship {
     @Override
     public void interact(GalacticMap galacticMap, Spaceship other) {
         System.out.println(".........interacting...........with.... " + other.getName());
-        
+        int right_dis = other.getY() - getY();
+        int left_dis = getY() - other.getY();
+        int up_dis = getX() - other.getX();
+        int down_dis = other.getX() - getX();
+        boolean upright_scan = right_dis <= scanRange && up_dis <= scanRange;
+        boolean upleft_scan = left_dis <= scanRange && up_dis <= scanRange;
+        boolean dright_scan = right_dis <= scanRange && down_dis <= scanRange;
+        boolean dleft_scan = left_dis <= scanRange && down_dis <= scanRange;
 
+        if (galacticMap.getSpaceshipAt(getX(), getY()) == other) {
+            System.out.println("the spaceship cannot interact with itself");
+        }
+        else if (upright_scan || upleft_scan || dright_scan || dleft_scan) {
+            System.out.println("Found: " + other.getName() + " at distance: 1");
+        }
+        else{
+            System.out.println("Spaceship: " + other.getName() + " is not in the scan-range");
+        }
         // Implementation for explorer ship interaction
     }
 }
