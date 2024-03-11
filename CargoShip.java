@@ -48,15 +48,25 @@ public class CargoShip extends Spaceship {
             }
             else{
                 System.out.print("........Moving.......");
-                if (getX() < targetX) {
+                if (getX() < targetX && galacticMap.getSpaceshipAt(getX() + 1, getY()) == null) {
                     System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() + 1) + "," + getY() + ")");
                     galacticMap.moveSpaceshipTo(spaceship, getX() + 1, getY());
                 }
-                else if (getX() > targetX) {
+                else{
+                    if (getY() < targetY) {
+                        System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() + 1) + ")");
+                        galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
+                    }
+                    else if (getY() > targetY) {
+                        System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() - 1) + ")");
+                        galacticMap.moveSpaceshipTo(spaceship, getX(), getY() - 1);
+                    }
+                }
+                if (getX() > targetX && galacticMap.getSpaceshipAt(getX() - 1, getY()) == null) {
                     System.out.println("Start moving " + spaceship.getName() + " to the position: (" + (getX() - 1) + "," + getY() + ")");
                     galacticMap.moveSpaceshipTo(spaceship, getX() - 1, getY());
                 }
-                else if (getX() == targetX) {
+                else{
                     if (getY() < targetY) {
                         System.out.println("Start moving " + spaceship.getName() + " to the position: (" + getX() + "," + (getY() + 1) + ")");
                         galacticMap.moveSpaceshipTo(spaceship, getX(), getY() + 1);
