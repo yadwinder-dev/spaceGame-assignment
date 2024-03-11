@@ -42,7 +42,6 @@ public class CargoShip extends Spaceship {
     @Override
     public void move(GalacticMap galacticMap) {
         Spaceship spaceship = galacticMap.getSpaceshipAt(getX(), getY());
-        if (spaceship.getType().equals(SpaceshipType.CARGOSHIP)) {
             if (getX() == targetX && getY() == targetY) {
                 System.out.println(spaceship.getType() + ": " + spaceship.getID() + " is already in destination");
             }
@@ -77,7 +76,6 @@ public class CargoShip extends Spaceship {
                     }
                 }
             }
-        }
         // CargoShip-specific movement logic
 
     }
