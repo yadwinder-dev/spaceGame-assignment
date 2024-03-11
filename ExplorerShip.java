@@ -62,6 +62,10 @@ public class ExplorerShip extends Spaceship {
         }
         else if (calculateDistance(other) <= scanRange) {
             System.out.println("Found: " + other.getName() + " at distance: " + calculateDistance(other));
+            if (other.getType() == SpaceshipType.FIGHTER) {
+                FighterShip fighterShip = (FighterShip) other;
+                galacticMap.AddReportedFighter(fighterShip);
+            }
         }
         else{
             System.out.println("Spaceship: " + other.getName() + " is not in the scan-range");

@@ -260,6 +260,17 @@ public class GalacticMap {
      *
      */
     public boolean allFightersReported() {
+        HashSet<FighterShip> reportedFighters = new HashSet<>();
+
+        for (Spaceship[] row : grid) {
+        for (Spaceship element : row) {
+            if (element != null && element.getType() == SpaceshipType.EXPLORER) {
+                ExplorerShip explorer = (ExplorerShip) element;
+                // Add all reported fighters to the set
+
+            }
+        }
+    }
         return false;
         // Check if explorers have interacted/reported all fighters
 
