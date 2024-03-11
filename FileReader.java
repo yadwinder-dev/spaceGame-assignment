@@ -65,6 +65,10 @@ public class FileReader {
                         }
                         String[] value_partition = value.split(" ");
 
+                        /**
+                         * Code below is for checking any error in coordinates,
+                         * or any two or more have same coordinates.
+                         */
                         int X = Integer.valueOf(value_partition[0]);
                         int Y = Integer.valueOf(value_partition[1]);
                         if (X < 0 || Y < 0 || X >= Integer.valueOf(data.get("size")) || Y >= Integer.valueOf(data.get("size"))) {
@@ -80,7 +84,12 @@ public class FileReader {
                                 }
                             }
                         }
-                            
+                        
+                        /**
+                         * Throws error if any attribute is not a number.
+                         * tries to convert into integer, any alphanumerical or alphabet or
+                         * non-numerical character will cause error.
+                         */
                         for(int i = 0; i < value_partition.length; i ++){
                             String element = value_partition[i];
                             try{
@@ -90,14 +99,26 @@ public class FileReader {
                                 throw new NumberFormatException("Invalid data format: Unable to parse numeric value.");
                             }
                         }
+                        /**
+                         * Puts values into respection hashmap and hashset.
+                         */
                         data.put(key, value);
                         type_data.put(key, type);
                     }
+                    /**
+                     * If any line with just single element
+                     * may become the size of the grid.
+                     */
                     else{
                         String key = "size";
                         String value = line_partition[0];
                         data.put(key, value);
                     }
+
+                    /**
+                     * used to throw error if size is not present,
+                     * or if present, is it integer or not.
+                     */
                     if(!data.containsKey("size")){
                         throw new NumberFormatException("Invalid data format: Missing map size.");
                     }
@@ -114,7 +135,7 @@ public class FileReader {
                 }
             }
         }
-        catch (IOException e){
+        catch (IOException e){ //If file fails to open because it doesnt exist, this error is thrown.
             throw new UncheckedIOException(new IOException("File not found: " + fileName));
         }
 

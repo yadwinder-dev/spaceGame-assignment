@@ -80,6 +80,7 @@ public class GalacticMap {
     @Override
     public String toString() {
         String grid_row = "";
+        int x = 0;
         for (Spaceship[] row : grid){
             for (Spaceship element : row){
                 if (element != null) {
@@ -104,7 +105,10 @@ public class GalacticMap {
                     grid_row += "[         ]";
                 }
             }
-            grid_row += "\n";
+            x ++;
+            if(x != grid.length) {
+                grid_row += "\n";
+            }
         }
         return grid_row;
     }
